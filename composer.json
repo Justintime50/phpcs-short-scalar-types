@@ -12,7 +12,7 @@
   ],
   "scripts": {
     "fix": "./bin/phpcbf --standard=ShortTypes tests/ShortScalarTypesSniffTest.inc",
-    "test": "./bin/phpcs --standard=ShortTypes tests/ShortScalarTypesSniffTest.inc"
+    "test": "php tests/ShortScalarTypesSniffTest.php"
   },
   "require": {
     "php": ">=7.2",
