@@ -12,6 +12,7 @@
   ],
   "scripts": {
     "fix": "./bin/phpcbf --standard=ShortTypes tests/ShortScalarTypesSniffTest.inc",
+    "lint": "./bin/phpcs --standard=PSR12 ShortTypes",
     "test": "php tests/ShortScalarTypesSniffTest.php"
   },
   "require": {

@@ -2,9 +2,8 @@
 
 namespace ShortTypes\Sniffs\Commenting;
 
-// PHPCS runtime will provide these classes, ignore static analysis errors for undefined types.
-use PHP_CodeSniffer\Files\File; // @phpstan-ignore-line
-use PHP_CodeSniffer\Sniffs\Sniff; // @phpstan-ignore-line
+use PHP_CodeSniffer\Files\File;
+use PHP_CodeSniffer\Sniffs\Sniff;
 
 class ShortScalarTypesSniff implements Sniff
 {
@@ -31,8 +30,8 @@ class ShortScalarTypesSniff implements Sniff
 
         // Check for scalar types in both comments and doc comments (docstrings)
         foreach (self::LONG_TO_SHORT as $long => $short) {
-            // Match in @param, @return, @var, etc. in doc comments
-            if (preg_match('/@(param|return|var)\s+' . $long . '\b/i', $content) || preg_match('/\b' . $long . '\b/i', $content)) {
+            // Match the long type name anywhere in the comment
+            if (preg_match('/\b' . $long . '\b/i', $content)) {
                 $fix = $phpcsFile->addFixableError(
                     "Use short scalar type '$short' instead of '$long' in comments.",
                     $stackPtr,
