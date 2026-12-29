@@ -1,7 +1,7 @@
 {
   "name": "justintime50/phpcs-short-scalar-types",
   "description": "PHPCS sniff to enforce short scalar type names in comments (bool, int, etc.)",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "phpcodesniffer-standard",
   "license": "MIT",
   "authors": [
@@ -16,8 +16,8 @@
     "test": "php tests/ShortScalarTypesSniffTest.php"
   },
   "require": {
-    "php": ">=7.2",
-    "squizlabs/php_codesniffer": ">=4.0"
+    "php": ">=8.3",
+    "squizlabs/php_codesniffer": ">=4.0.2"
   },
   "require-dev": {},
   "config": {

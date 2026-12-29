@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v2.0.0 (2026-12-29)
+
+- BREAKING: Drops support for PHP < 8.3
+- Raises the minimum php_codesniffer version to 4.0.2
+
 ## v1.0.0 (2026-03-18)
 
 - Drops support for php_codesniffer v3
