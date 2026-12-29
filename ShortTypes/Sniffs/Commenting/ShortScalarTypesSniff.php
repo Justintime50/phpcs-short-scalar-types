@@ -12,7 +12,7 @@ class ShortScalarTypesSniff implements Sniff
         'integer' => 'int',
     ];
 
-    public function register()
+    public function register(): array
     {
         return [
             T_COMMENT,
@@ -23,7 +23,7 @@ class ShortScalarTypesSniff implements Sniff
         ];
     }
 
-    public function process(File $phpcsFile, int $stackPtr)
+    public function process(File $phpcsFile, int $stackPtr): void
     {
         $tokens = $phpcsFile->getTokens();
         $content = $tokens[$stackPtr]['content'];
