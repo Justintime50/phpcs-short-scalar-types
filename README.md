@@ -1,7 +1,7 @@
 # PHPCS Short Scalar Types Sniff
 
 [![Version](https://img.shields.io/github/v/tag/justintime50/phpcs-short-scalar-types)](https://github.com/justintime50/phpcs-short-scalar-types/releases)
-[![Licence](https://img.shields.io/github/license/justintime50/vcr-accessories-php)](LICENSE)
+[![Licence](https://img.shields.io/github/license/justintime50/phpcs-short-scalar-types)](LICENSE)
 
 A PHPCS sniff to enforce the use of short scalar type names (`bool`, `int`, etc) in comments, instead of long names (`boolean`, `integer`, etc).
 
@@ -47,9 +47,12 @@ vendor/bin/phpcs -i
 ### Testing
 
 ```sh
-# Run sniff test
+# Check the sniff reports and fixes the expected errors
 composer test
 
-# Run autofix test
+# Lint the sniff
+composer lint
+
+# Autofix the test fixture in place
 composer fix
 ```

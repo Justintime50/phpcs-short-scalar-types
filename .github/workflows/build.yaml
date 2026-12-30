@@ -1,0 +1,30 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: justintime50/composite-actions/bootstrap-php@v1
+        with:
+          php-version: '8.6'
+      - run: composer install --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
+      - run: composer lint
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php-version: ['8.3', '8.4', '8.5', '8.6']
+    steps:
+      - uses: justintime50/composite-actions/bootstrap-php@v1
+        with:
+          php-version: '${{ matrix.php-version }}'
+      - run: composer install --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
+      - run: composer test
